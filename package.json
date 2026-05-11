@@ -9,10 +9,10 @@
     "concurrently": "^9.2.1"
   },
   "scripts": {
-    "dev": "concurrently \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
-    "dev:api": "npm run dev -w apps/api",
-    "dev:web": "npm run dev -w apps/web",
-    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "dev": "node init && concurrently \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "dev:api": "node init && npm run dev -w apps/api",
+    "dev:web": "node init && npm run dev -w apps/web",
+    "build": "node init && npm run build -w apps/api && npm run build -w apps/web",
     "db:generate": "npm run generate -w @learnmate/db",
     "db:migrate": "npm run migrate -w @learnmate/db",
     "db:push": "npm run push -w @learnmate/db"
